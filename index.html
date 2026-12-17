@@ -116,8 +116,8 @@ GAMES.forEach(function (g) {
 function play(name, url) {
   ttl.textContent = name;
   openLink.href = url;
-  frame.src = url;
   player.classList.add("on");
+  requestAnimationFrame(function () { frame.src = url; });
   if (window.Telegram && Telegram.WebApp && Telegram.WebApp.BackButton) {
     Telegram.WebApp.BackButton.show();
   }
